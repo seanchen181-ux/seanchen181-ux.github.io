@@ -33,6 +33,12 @@ s += '<path d="M90 44C120 26 152 34 170 54" fill="none" stroke="#f5b82e" stroke-
 s += '<g class="focus" fill="none" stroke="#f5b82e" stroke-width="5"><path d="M34 42V28h14M76 28h14v14M90 70v14H76M48 84H34V70"/></g>'
 save("reasoning", s)
 
+# Curve tracing: the traced path jumps to the neighbouring line where the two run close
+s = '<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M18 34C74 34 80 66 120 66S170 28 212 28"/><path d="M18 116C74 116 80 84 120 84S170 122 212 122"/></g>'
+s += '<path class="trace" pathLength="100" d="M18 34C74 34 80 66 114 66C128 66 112 84 126 84C162 84 170 122 212 122" fill="none" stroke="#f5b82e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
+s += '<circle cx="18" cy="34" r="9" fill="#f5b82e"/><g fill="#15191b" stroke="#fff" stroke-width="3"><circle cx="18" cy="116" r="7.5"/><circle cx="220" cy="28" r="8.5"/><circle cx="220" cy="122" r="8.5"/></g><circle cx="220" cy="122" r="4" fill="#f5b82e"/>'
+save("trace", s)
+
 # Ring oscillator: eleven inverters
 s = '<circle cx="120" cy="120" r="84" fill="none" stroke="#15191b" stroke-width="3"/>'
 for i in range(11):
