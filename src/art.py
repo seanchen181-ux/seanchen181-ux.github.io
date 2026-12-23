@@ -1,5 +1,5 @@
 """Draw the small SVG illustrations into src/parts. Run: python src/art.py"""
-import math, pathlib, random, re
+import math, pathlib, re
 P = pathlib.Path(__file__).resolve().parent / "parts"
 root = P.parent.parent
 f = lambda v: f"{v:.1f}".rstrip("0").rstrip(".")
@@ -18,26 +18,14 @@ s += "".join(f'<path class="wave" style="--i:{i}" d="{arc(r)}"/>' for i, r in en
 s += '<ellipse cx="136" cy="92" rx="21" ry="13" fill="#f5b82e"/><path d="M102 4h36v14q0 6-6 6h-24q-6 0-6-6z" fill="#f5b82e"/>'
 save("ultrasound", s)
 
-# Cochlea spiral with electrode contacts
-pts = []
-for i in range(121):
-    t = i / 120; a = math.radians(180 + 900 * t); r = 64 * (1 - t) ** .85 + 7
-    pts.append((124 + r * 1.12 * math.cos(a), 78 + r * math.sin(a)))
-s = f'<path d="M6 78H{f(pts[0][0])}L' + "L".join(f"{f(x)} {f(y)}" for x, y in pts[1:]) + '" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>'
-s += "".join(f'<circle class="blip" style="--i:{n}" cx="{f(pts[i][0])}" cy="{f(pts[i][1])}" r="6" fill="#f5b82e"/>' for n, i in enumerate((2, 8, 14, 20, 27, 34, 42, 51, 61, 73)))
-save("cochlea", s)
-
-# dSTORM: blurred light on the left, located molecules on the right
-random.seed(7); s = ""
-curve = lambda x, k: (74 + 34 * math.sin(x / 38 + k * 2.1) + (k - .5) * 22)
-for k in (0, 1):
-    for i in range(46):
-        x = 8 + i * 4.9 + random.uniform(-2, 2); y = curve(x, k) + random.gauss(0, 1.6)
-        s += (f'<circle cx="{f(x)}" cy="{f(y)}" r="11" fill="#fff" opacity=".13"/>' if x < 118 else
-              f'<circle class="blip" style="--i:{i%9}" cx="{f(x)}" cy="{f(y)}" r="2.4" fill="#f5b82e"/>')
-s += "".join(f'<circle cx="{f(random.uniform(4,116))}" cy="{f(random.uniform(6,144))}" r="{f(random.uniform(1,2.2))}" fill="#fff" opacity=".45"/>' for _ in range(60))
-s += '<path d="M120 4v142" stroke="#fff" stroke-width="2"/>'
-save("dstorm", s)
+# Quantum security on FPGA: a qubit's state sphere feeding a chip that holds a checked lock
+s = '<g fill="none" stroke="#fff" stroke-width="3"><circle cx="58" cy="75" r="48"/><ellipse cx="58" cy="75" rx="48" ry="14" stroke-width="2"/><path d="M58 27v96" stroke-width="2" stroke-dasharray="3 5"/></g>'
+s += '<path d="M58 75L84 45" stroke="#f5b82e" stroke-width="5" stroke-linecap="round"/><circle cx="85" cy="44" r="7" fill="#f5b82e"/>'
+s += "".join(f'<circle class="blip" style="--i:{c}" cx="{117+c*11}" cy="{y}" r="3" fill="#f5b82e"/>' for y in (57, 75, 93) for c in range(3))
+s += '<path d="M168 39V29M188 39V29M208 39V29M168 111v10M188 111v10M208 111v10M224 57h10M224 75h10M224 93h10" stroke="#fff" stroke-width="5"/>'
+s += '<rect x="152" y="39" width="72" height="72" fill="none" stroke="#fff" stroke-width="3"/>'
+s += '<path d="M178 71v-7a10 10 0 0 1 20 0v7" fill="none" stroke="#f5b82e" stroke-width="5"/><rect x="170" y="70" width="36" height="28" fill="#f5b82e"/><path d="M180 84l6 6 11-12" fill="none" stroke="#15191b" stroke-width="4.500"/>'.replace("4.500", "4.5")
+save("quantum", s)
 
 # Visual reasoning: attention goes back to a cue before answering
 s = '<rect x="14" y="12" width="212" height="126" fill="none" stroke="#fff" stroke-width="3"/><g fill="#fff"><circle cx="62" cy="56" r="17"/><path d="M160 104l20-34 20 34z"/><rect x="100" y="86" width="28" height="28"/></g>'
