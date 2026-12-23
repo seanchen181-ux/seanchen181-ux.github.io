@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>簡爾玄 作品集｜FPGA、嵌入式系統與醫學影像 AI</title>
+<meta name="description" content="簡爾玄（Er-Xuan Jian），國立臺灣大學生醫電子與資訊學研究所碩士生。FPGA、嵌入式系統、訊號處理與醫學影像 AI 的作品與論文。">
+<meta property="og:title" content="簡爾玄 作品集">
+<meta property="og:description" content="FPGA、嵌入式系統、訊號處理與醫學影像 AI 的作品與論文。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://seanchen181-ux.github.io/zh/">
+<meta property="og:image" content="https://seanchen181-ux.github.io/img/converter.jpg">
+<link rel="canonical" href="https://seanchen181-ux.github.io/zh/">
+<link rel="alternate" hreflang="en" href="https://seanchen181-ux.github.io/">
+<link rel="alternate" hreflang="zh-Hant" href="https://seanchen181-ux.github.io/zh/">
+<link rel="alternate" hreflang="x-default" href="https://seanchen181-ux.github.io/">
+<meta name="theme-color" content="#0d5c48">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d5c48'/%3E%3Cpath d='M9 8h14M9 16h10M9 24h14M9 8v16' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css?v=3">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top"><div class="wrap">
+  <a class="name" href="#main">簡爾玄</a>
+  <nav aria-label="主選單"><a href="#research">研究</a><a href="#work">作品</a><a href="#papers">論文</a><a href="#awards">獲獎</a><a href="#contact">聯絡</a></nav>
+  <div class="lang" role="group" aria-label="語言"><a href="../" lang="en" hreflang="en">EN</a><span aria-current="true">中文</span></div>
+</div></header>
+
+<main id="main">
+<section class="hero"><div class="wrap">
+  <div class="hero-text">
+    <h1>簡爾玄<span lang="en">Er-Xuan Jian</span></h1>
+    <p class="lead">我做 FPGA、嵌入式系統，以及醫學影像和生醫訊號的 AI。</p>
+    <dl>
+      <div><dt>現在</dt><dd>國立臺灣大學<br>生醫電子與資訊學研究所 碩士班</dd></div>
+      <div><dt>論文</dt><dd>IEEE ICCE 2027 錄取 6 篇<br>其中 3 篇為第一作者</dd></div>
+    </dl>
+    <p class="actions"><a class="btn" href="#work">看作品</a><a class="link" href="#papers">論文清單</a></p>
+  </div>
+  <img src="../img/converter.jpg" width="1108" height="1358" alt="氫能燃料電池充電系統的轉換器實作電路，切割墊上有兩顆環形電感、散熱片與控制板">
+</div></section>
+
+<section id="research"><div class="wrap">
+  <h2>目前的研究</h2>
+  <div class="rows">
+    <article><h3>超音波系統開發</h3><div><p>碩士論文研究。先完成超音波系統平台，再針對選定的醫療應用做最佳化。</p><p class="meta">指導教授：臺大電機系劉浩澧教授．2026 年起</p></div></article>
+    <article><h3>人工電子耳訊號處理</h3><div><p>先用軟體開發數位訊號處理演算法，之後計畫移植到 FPGA，評估能否即時運作以及硬體成本。</p><p class="meta">與耶魯大學電腦科學系教授合作．2026 年起</p></div></article>
+    <article><h3>超解析顯微影像的 AI（dSTORM）</h3><div><p>負責導入 AI 方法，在大量充滿雜訊的顯微影像中找出稀疏的單分子訊號。</p><p class="meta">與臺大電機系楊東霖教授合作．2026 年起</p></div></article>
+    <article><h3>多模態視覺推理</h3><div><p>延伸 GThinker（CVPR 2026），改良模型作答前重新檢視視覺線索的方式。我負責系統整合和影像處理，論文已完稿。</p><p class="meta">與臺大資工系羅紹元教授合作，團隊來自臺大、臺師大與臺科大．2026 年起</p></div></article>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2>研究作品</h2>
+
+  <article class="feature">
+    <div class="pic plain"><img loading="lazy" src="../img/evidenceguard.jpg" width="1125" height="579" alt="竄改測試結果圖：重新排序、刪除影格、修改中繼資料、翻轉單一位元後，後續紀錄全部驗證失敗"></div>
+    <div class="txt">
+      <h3>EvidenceGuard：<span>錄下的影像改不掉</span></h3>
+      <p>行車紀錄器的影片常被當成證據，保護它的卻只有軟體。EvidenceGuard 把金鑰、連線識別碼和影格編號都放進 FPGA。處理器就算被入侵，也無法改寫入侵前已經錄好的紀錄而不被發現。</p>
+      <ul class="facts"><li><b>11 / 11</b>攻擊情境全部偵測到</li><li><b>−1.965 → +0.74 ns</b>100 MHz 時序餘裕，邏輯層數由 19 降到 12</li></ul>
+      <p>加密核心可達 332 Mbit/s。整機實測為 19.8 Mbit/s，瓶頸在記憶體映射傳輸，不在加密核心。</p>
+      <p class="meta">第一作者．Xilinx Zynq XC7Z020、HMAC-SHA256．IEEE ICCE 2027 已錄取</p>
+    </div>
+  </article>
+
+  <article class="feature flip">
+    <div class="pic plain chart">
+      <table>
+        <thead><tr><th scope="col">模型</th><th scope="col">成功取出 Impression 段落</th><th scope="col">ROUGE-L</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">我們的模型 4B</th><td><i style="--v:79.2%"></i><span>79.2%</span></td><td>22.10</td></tr>
+          <tr><th scope="row">Llama 3.2 Vision 90B</th><td><i style="--v:72.5%"></i><span>72.5%</span></td><td>16.42</td></tr>
+          <tr><th scope="row">Llama 4 Scout</th><td><i style="--v:80.5%"></i><span>80.5%</span></td><td>8.88</td></tr>
+          <tr><th scope="row">Qwen2.5-VL 72B</th><td><i style="--v:81%"></i><span>81.0%</span></td><td>7.99</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="txt">
+      <h3>Beyond Similarity：<span>AI 寫的放射報告能不能用</span></h3>
+      <p>AI 寫的報告通常只看文字和標準答案像不像。我們另外檢查每個段落能不能從輸出中取出來。取出率最高的模型，相似度分數反而最低，所以不能只看一個分數選模型。</p>
+      <ul class="facts"><li><b>1,500</b>筆 MIMIC-CXR 胸腔 X 光測試資料</li><li><b>72.5–81.0%</b>四種模型的 Impression 段落取出率</li></ul>
+      <p class="meta">第一作者．本地部署的多模態大型語言模型．IEEE ICCE 2027 已錄取</p>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="pic plain"><img loading="lazy" src="../img/lowlight.jpg" width="1500" height="745" alt="低光影像比較：輕量模型、擴散模型修復後與真實影像"></div>
+    <div class="txt">
+      <h3>低光影像修復：<span>把算力花在值得的照片上</span></h3>
+      <p>擴散模型修復效果好，但每張都跑太慢。系統先用輕量模型處理全部照片，再預測哪些照片值得多跑一次擴散模型。</p>
+      <ul class="facts"><li><b>3.0 ms</b>判斷一張照片，修復一次則要 651 ms</li><li><b>83% 與 80%</b>兩組實拍資料中，用 25% 預算取得的理想效益</li></ul>
+      <p class="meta">第一作者暨通訊作者．IEEE ICCE 2027 已錄取</p>
+    </div>
+  </article>
+
+  <article class="feature flip">
+    <div class="pic dark"><img loading="lazy" src="../img/hybridswarm.jpg" width="592" height="539" alt="四架無人機共同建立的室內地圖，彩色線條為各機的探索路徑"></div>
+    <div class="txt">
+      <h3>HybridSwarm：<span>四架無人機共用一張地圖</span></h3>
+      <p>無人機在室內探索時，通訊常常中斷。每架飛機各自建圖，連上線時只交換對方缺少的部分，再分配下一個要去的地方。</p>
+      <ul class="facts"><li><b>44.8% → 90.3%</b>模擬中各機地圖的平均一致度</li><li><b>29.6% → 12.2%</b>模擬中重複探索的比例</li></ul>
+      <p class="meta">第三作者．ROS 2、PX4、SLAM．IEEE ICCE 2027 已錄取</p>
+      <p><a class="link" href="https://seanchen181-ux.github.io/trustnav/assets/hybridswarm-demo.mp4">看模擬影片</a></p>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="pic dark"><img loading="lazy" src="../img/trustnav.jpg" width="1400" height="665" alt="TrustNav 操作介面，顯示果園點雲地圖、機器人位置與定位信任狀態"></div>
+    <div class="txt">
+      <h3>TrustNav：<span>果園機器人的定位可不可信</span></h3>
+      <p>樹冠下的 GPS 會飄移，導航軟體卻常顯示一切正常。TrustNav 交叉比對各個定位來源，不可信時建議減速或停車，交給操作員決定。</p>
+      <ul class="facts"><li><b>3.2% → 0.12%</b>誤差超過 0.5 公尺卻顯示正常的時間比例</li><li><b>0.61 → 1.82 m</b>代價是平均定位誤差變大</li></ul>
+      <p class="meta">團隊專案，負責系統與前端開發．公開果園資料集重播測試．QNX 8.0 模擬器驗證</p>
+      <p class="links"><a class="link" href="https://seanchen181-ux.github.io/trustnav/">專案網站</a><a class="link" href="https://github.com/seanchen181-ux/trustnav-qnx">QNX 程式碼</a></p>
+    </div>
+  </article>
+</div></section>
+
+<section class="hw"><div class="wrap">
+  <h2>硬體與系統實作</h2>
+  <div class="grid">
+    <article><img loading="lazy" src="../img/waveform.jpg" width="763" height="379" alt="FPGA 卷積模組的 Vivado 模擬波形">
+      <h3>牙科 X 光影像的 FPGA 卷積</h3><p>用 line buffer 做管線化的 3×3 卷積。模擬中，管線填滿後每個時脈輸出一個像素，結果和 MATLAB 參考模型比對。</p><p class="meta">第一作者．Verilog、Vivado、MATLAB．CERPS 2026 口頭發表</p></article>
+    <article><img loading="lazy" src="../img/rescue.jpg" width="792" height="793" alt="自走車導航畫面，綠色車體位於障礙物成本地圖中">
+      <h3>事故現場清運車</h3><p>結合立體深度相機、機械手臂、SLAM 建圖和路徑規劃，用來清理事故現場的殘骸。</p><p class="meta">第一作者．Jetson Orin Nano、ROS 2、ZED 2i．城市學研討會 2025</p></article>
+    <article><img loading="lazy" src="../img/plate.jpg" width="672" height="627" alt="智慧餐盤的樹莓派、相機與重量感測器">
+      <h3>智慧餐盤</h3><p>相機辨識食物，磅秤量重量，兩者合併估算營養。水果辨識準確率 97.5%，餐盤區域 96.7%。</p><p class="meta">第一作者．YOLOv8、HX711、OpenCV．TANET 2025、TWELF 2026</p></article>
+    <article><img loading="lazy" src="../img/collector.jpg" width="670" height="511" alt="自走垃圾收集車原型，木製垃圾桶裝在四輪底盤上">
+      <h3>自走垃圾收集車</h3><p>沿著預設路線自動避障並收集垃圾，感測資料經 Wi-Fi 回傳。</p><p class="meta">第一作者．HT66F2390、Arduino、ESP32．TANET 2025</p></article>
+  </div>
+  <div class="rows more">
+    <article><h3>氫能燃料電池轉換器</h3><div><p>三級轉換器，把模擬燃料電池的電壓升到 400 V，再降到 48 V 和 12 V。我製作順向式轉換器，並設計半橋轉換器，實測最高效率分別為 90.21% 和 93.18%。</p><p class="meta">高科大畢業專題，三人團隊．2025</p></div></article>
+    <article><h3>醫學影像判讀平台</h3><div><p>ChickadeeX 用多模態語言模型撰寫胸腔 X 光報告草稿。教學平台則比對學生的判讀和參考報告，指出遺漏和誤判，並整合 PACS 與網頁 DICOM 檢視器。</p><p class="meta">第二作者．城市學研討會 2025、TWELF 2026</p></div></article>
+    <article><h3>0.18 µm CMOS 電路佈局</h3><div><p>用 Cadence Virtuoso 完成 8 個電路佈局，包含 11 級環形振盪器，全部通過 Calibre DRC 與 LVS。HSPICE 模擬中，溫度從 0 升到 100 °C 時，振盪器的時間間隔增加 19%。</p><p class="meta">高科大 VLSI 電路設計概論．2023</p></div></article>
+  </div>
+</div></section>
+
+<section id="papers"><div class="wrap">
+  <h2>論文</h2>
+  <div class="years">
+    <h3>IEEE ICCE 2027<small>已錄取．2027 年 1 月，拉斯維加斯．* 為通訊作者</small></h3>
+    <ol lang="en">
+      <li><p>Budget-Aware Selective Diffusion Refinement for Low-Light Consumer Imaging</p><p class="meta"><b>Er-Xuan Jian*</b>, Yu-Jie Huang, Kuan-Shun Su</p></li>
+      <li><p>EvidenceGuard: Append-Only Frame Authentication in Programmable Logic for Tamper-Evident Video Recorders</p><p class="meta"><b>Er-Xuan Jian</b>, Yu-Jie Huang, Kuan-Shun Su*, Min-Chieh Chi</p></li>
+      <li><p>Beyond Similarity: Structured-Output Reliability in Multimodal Radiology Report Generation</p><p class="meta"><b>Er-Xuan Jian</b>, An-Jung Tseng, Min-Chieh Chi, Kai-Chun Ma</p></li>
+      <li><p>A Multi-Layer Audit of Semantic Mismatches, Uncertainty Handling, and Route Outcomes in LLM-Based Accessible Indoor Navigation</p><p class="meta">Yu-Jie Huang*, <b>Er-Xuan Jian</b>, Stephen J. H. Yang, Anna Y. Q. Huang</p></li>
+      <li><p>A Constraint-Aware Framework for Real-Time Travel Itinerary Replanning: Automated Gains and Human-Perceived Trade-Offs</p><p class="meta">Yu-Jie Huang*, Tieh-Huai Chang, <b>Er-Xuan Jian</b>, Stephen J. H. Yang</p></li>
+      <li><p>Communication-Aware Collaborative Mapping and Distributed Autonomy for Multi-UAV Exploration</p><p class="meta">Kuan-Shun Su*, Cheng-Chou Chang, <b>Er-Xuan Jian</b>, Yu-Jie Huang</p></li>
+    </ol>
+    <h3>2026<small>國內研討會，已發表</small></h3>
+    <ol>
+      <li><p>結合串流式 Line Buffer 與 FPGA 加速之牙科全景 X 光影像卷積演算法設計與實作</p><p class="meta"><b>簡爾玄</b>、曾安榕．CERPS 2026 口頭發表</p></li>
+      <li><p>多感測融合於健康素養教育中的應用：以深度學習智慧餐盤之食物重量與營養估測為例</p><p class="meta"><b>簡爾玄</b>、曾安榕、馬塏竣．TWELF 2026</p></li>
+      <li><p>基於多模態大型語言模型之醫學影像判讀教學平台：應用於自動化評量與學習回饋</p><p class="meta">馬塏竣、<b>簡爾玄</b>、曾安榕、黃俞絜．TWELF 2026</p></li>
+      <li><p>基於 AI 覆盤助理的金融策略學習平台之研究：以多指標交易策略與 DeepSeek 分析</p><p class="meta"><b>簡爾玄</b>、黃俞絜．TWELF 2026</p></li>
+      <li><p>基於自然語言之上市公司治理與 ESG 決策支援系統：以 LINE 平台為例</p><p class="meta">黃俞絜、<b>簡爾玄</b>．CERPS 2026</p></li>
+    </ol>
+    <h3>2025<small>國內研討會，已發表</small></h3>
+    <ol>
+      <li><p>AIoT 驅動之次世代 Physical AI 系統：結合 Wi-Fi 感測與嵌入式控制的智慧型自走垃圾收集車</p><p class="meta"><b>簡爾玄</b>、黃俞絜．TANET 2025</p></li>
+      <li><p>基於深度學習與影像處理的智慧餐盤物品辨識與多感測融合系統</p><p class="meta"><b>簡爾玄</b>．TANET 2025</p></li>
+      <li><p>基於雲端運算與大數據分析之人工智慧輔助多指標交易演算法研究</p><p class="meta"><b>簡爾玄</b>．TANET 2025</p></li>
+      <li><p>面向淨零城市的智慧事故回應車：Orin Nano 驅動視覺感知、導航與機械手臂協作</p><p class="meta"><b>簡爾玄</b>、馬塏竣．城市學學術研討會</p></li>
+      <li><p>ChickadeeX：基於多模態大型語言模型的胸腔 X 光影像自動報告生成平台</p><p class="meta">馬塏竣、<b>簡爾玄</b>．城市學學術研討會</p></li>
+    </ol>
+    <h3>2025<small>已投稿</small></h3>
+    <ol>
+      <li><p>應用於智慧淨零交通之氫燃料電池三級電力轉換系統設計與效率分析</p><p class="meta"><b>簡爾玄</b>．城市學學術研討會</p></li>
+      <li><p>未來戰場 Physical AI 平台：容量感知與能量自適應之戰術自主地面載具</p><p class="meta"><b>簡爾玄</b>、簡爾辰．國防 AI 應用創新競賽與論壇</p></li>
+    </ol>
+  </div>
+</div></section>
+
+<section id="awards" class="hw"><div class="wrap">
+  <h2>獲獎與競賽</h2>
+  <table class="list">
+    <tbody>
+      <tr><th scope="row">臺大創新創業競賽</th><td>Innovation Excellence Award</td><td>2026</td></tr>
+      <tr><th scope="row">E 化系統創意應用競賽</th><td>佳作</td><td>2026</td></tr>
+      <tr><th scope="row">ICDC 台日韓國際統整工程設計競賽，熊本大學</th><td>優等</td><td>2024</td></tr>
+      <tr><th scope="row">高科大國際創新工程設計實作</th><td>第四名</td><td>2024</td></tr>
+      <tr><th scope="row">第 50 屆全國技能競賽北區分區賽，雲端運算職種</th><td>第四名，並參加全國賽</td><td>2020</td></tr>
+      <tr><th scope="row">ICDA 精準與數位農業黑客松，伊利諾大學香檳分校</th><td>參賽</td><td>2026</td></tr>
+      <tr><th scope="row">TRC 台灣機器人競賽，醫療組</th><td>參賽</td><td>2026</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section id="background"><div class="wrap">
+  <h2>學經歷</h2>
+  <div class="rows">
+    <article><h3>學歷</h3><ul>
+      <li><b>國立臺灣大學</b><span>2026–2028</span><p>生醫電子與資訊學研究所 碩士班（電子組），預計 2028 年畢業</p></li>
+      <li><b>國立高雄科技大學</b><span>2022–2026</span><p>電子工程系 學士</p></li>
+      <li><b>韓國延世大學</b><span>2026–27 冬季</span><p>海外研修，修習 Agentic AI & Agentic Design（3 學分）</p></li>
+    </ul></article>
+    <article><h3>技能</h3><ul class="skills">
+      <li><b>FPGA 與數位設計</b><p>Verilog, SystemVerilog, VHDL, AMD Vivado, Intel Quartus, Synopsys VCS, Design Compiler, Zynq PYNQ-Z, Basys 3</p></li>
+      <li><b>嵌入式與機器人</b><p>STM32, ESP32, Arduino, Raspberry Pi, Jetson Orin Nano, HT66F2390, 馬達控制、感測器整合、SLAM</p></li>
+      <li><b>AI 與影像</b><p>深度學習、多模態大型語言模型、YOLO、OpenCV、醫學影像處理、數位訊號處理</p></li>
+      <li><b>電路與量測</b><p>電力轉換器設計、HSPICE、Cadence Virtuoso、Calibre DRC/LVS、示波器、板級效能量測</p></li>
+      <li><b>程式與雲端</b><p>Python, C, C++, MATLAB, Linux, Git, Docker, AWS, Google Cloud</p></li>
+    </ul></article>
+    <article><h3>演講與國際交流</h3><ul>
+      <li><b>日本九州大學</b><span>2026</span><p>在 Foundations of Quantum Programming 工作坊以英文演講：“Toward Reliable Hybrid Quantum-Classical Biomedical AI”</p></li>
+      <li><b>美國</b><span>2026</span><p>西北大學 Quantum Computer Cybersecurity Symposium 與 AI-Energy-Compute Nexus、芝加哥大學 Powering AI、IEEE Computer Society / ACM 芝加哥研討會</p></li>
+      <li><b>日本</b><span>2026</span><p>京都大學 YITP QEC 與 iTHEMS-YITP 工作坊、Health EDRM 研討會與工作坊，大阪大學 WPI-PRIMe「AI for Science」講座</p></li>
+      <li><b>伊利諾大學香檳分校</b><p>NCSA Regional Workshop on AI</p></li>
+    </ul></article>
+    <article><h3>專業訓練</h3><div><p>軟硬體協同設計（研究所課程）、FPGA 應用設計、VLSI 電路設計概論，以及晶片設計應用聯盟的 GPGPU 程式設計、RISC-V 與 FPGA 實務、影像處理電路設計課程。</p></div></article>
+    <article><h3>教學</h3><div><p>明光義塾教師，教授電子學、基本電學、數學、物理、生物和英文。高科大數位學伴，陪伴 2 名學生。高科大 ICDC 英語分享會主講人。</p></div></article>
+    <article><h3>證照</h3><ul>
+      <li><b>NVIDIA 認證</b><span>2026</span><p>AI Infrastructure and Operations</p></li>
+      <li><b>Google Gemini Certified Educator</b><span>2026</span></li>
+      <li><b>工業電子丙級技術士</b><span>2021</span></li>
+      <li><b>電腦軟體應用丙級技術士</b><span>2020</span></li>
+    </ul></article>
+    <article><h3>會員與語言</h3><div><p>IEEE 研究生會員（台北分會）、IEEE 消費性科技學會會員。</p><p>中文（母語）、英文（工作程度）。</p></div></article>
+  </div>
+</div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <h2>聯絡</h2>
+  <p class="mail"><a href="mailto:r15945049@ntu.edu.tw">r15945049@ntu.edu.tw</a></p>
+  <p class="links"><a href="https://www.linkedin.com/in/er-xuan-jian-236951301">LinkedIn</a><a href="https://github.com/seanchen181-ux">GitHub</a><a href="https://orcid.org/0009-0002-1767-1348">ORCID</a></p>
+</div></footer>
+<script>
+// Keep the reader's place when switching language.
+document.querySelector('.lang a').addEventListener('click',function(){
+  var id='';document.querySelectorAll('section[id],footer[id]').forEach(function(s){if(s.getBoundingClientRect().top<innerHeight/3)id=s.id});
+  this.hash=id;
+});
+</script>
+</body>
+</html>
