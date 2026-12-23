@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -113,17 +113,27 @@
   </article>
 
   <article id="lowlight" class="card dark">
-    <div class="cmp" style="--p:50%">
-      <img loading="lazy" src="img/light-b.jpg" width="1132" height="750" alt="A dark photo of a toy castle after diffusion refinement, clean and bright">
-      <img loading="lazy" class="over" src="img/light-a.jpg" width="1132" height="750" alt="The same photo from the lightweight model, still noisy with a yellow cast">
-      <span>Lightweight</span><span>After diffusion</span>
-      <input type="range" min="0" max="100" value="50" aria-label="Compare the two results">
+    <div class="picks">
+      <div><p class="yes">Router: refine it</p>
+        <div class="cmp" style="--p:50%">
+          <img loading="lazy" src="img/room-diffusion.jpg" width="600" height="400" alt="A meeting room after a diffusion pass">
+          <img loading="lazy" class="over" src="img/room-light.jpg" width="600" height="400" alt="The same photo from the lightweight model">
+          <span>Lightweight</span><span>Diffusion</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare the photo the router refined">
+        </div></div>
+      <div><p>Router: skip it, little to gain</p>
+        <div class="cmp" style="--p:50%">
+          <img loading="lazy" src="img/aircon-diffusion.jpg" width="600" height="400" alt="An air conditioner after a diffusion pass">
+          <img loading="lazy" class="over" src="img/aircon-light.jpg" width="600" height="400" alt="The same photo from the lightweight model">
+          <span>Lightweight</span><span>Diffusion</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare the photo the router skipped">
+        </div></div>
     </div>
     <div class="txt">
       <h3>Low-light imaging: spend compute where it helps</h3>
-      <p>Diffusion models restore dark photos well, but running one on every photo is slow. A lightweight model handles all of them, then a small router predicts which ones gain most from a diffusion pass.</p>
+      <p>Diffusion models restore dark photos well, but running one on every photo is slow. A lightweight model handles all of them, then a small router predicts which ones gain most from a pass through an existing diffusion model (GSAD).</p>
       <ul class="facts"><li><b>3.0 ms</b>to decide, against 651 ms for one diffusion call</li><li><b>83% and 80%</b>of the best possible gain, on two real-photo datasets at a 25% budget</li></ul>
-      <p class="meta">First and corresponding author. <span>Accepted, IEEE ICCE 2027</span></p>
+      <p class="meta">First and corresponding author. Test photos from LOL-v2. <span>Accepted, IEEE ICCE 2027</span></p>
     </div>
   </article>
 
@@ -135,11 +145,11 @@
       <p class="meta">Third author. ROS 2, PX4, SLAM. <span>Accepted, IEEE ICCE 2027</span></p>
       <p><a class="btn" href="https://seanchen181-ux.github.io/trustnav/assets/hybridswarm-demo.mp4">Watch the simulation</a></p>
     </div>
-    <div class="shot"><img loading="lazy" src="img/hybridswarm.jpg" width="592" height="539" alt="Indoor map built jointly by four drones, with colored lines for each flight path"></div>
+    <div class="shot fit"><img loading="lazy" src="img/hybridswarm.jpg" width="592" height="539" alt="Shared indoor map with the planned path of each of the four drones in its own color"></div>
   </article>
 
   <article id="trustnav" class="card mint wide top-shot">
-    <div class="shot"><img loading="lazy" src="img/trustnav-map.jpg" width="971" height="639" alt="TrustNav view of an orchard point cloud with the robot and the path it has driven"></div>
+    <div class="shot sky"><img loading="lazy" src="img/trustnav-map.jpg" width="971" height="639" alt="TrustNav view of an orchard point cloud with the robot and the path it has driven"></div>
     <div class="txt">
       <h3>TrustNav: can the robot trust its position?</h3>
       <p>Under tree cover GPS drifts, while navigation software still reports that all is well. TrustNav compares the position sources and advises the operator to slow down or stop when they disagree.</p>
@@ -154,15 +164,15 @@
 <section id="hardware" class="mintbg"><div class="wrap">
   <h2>Hardware and systems</h2>
   <div class="parts">
-    <article class="tall"><img loading="lazy" src="img/converter.jpg" width="1108" height="1358" alt="Hand-built power converter for a hydrogen fuel cell charging system, with two toroidal inductors, heat sinks and a control board on a cutting mat">
+    <article class="tall"><div class="pair"><img loading="lazy" src="img/forward.jpg" width="655" height="616" alt="The forward converter I built, on a copper board with heat sinks"><img loading="lazy" src="img/halfbridge.jpg" width="628" height="726" alt="The half-bridge converter, seen from above"></div>
       <div><h3>Hydrogen fuel cell power converters</h3><p>A three-stage chain that raises a simulated fuel cell to 400 V, then steps down to 48 V and 12 V. I built the forward converter and designed the half-bridge converter. Peak measured efficiency was 90.21% and 93.18%.</p><p class="meta">NKUST capstone, team of three. 2025</p></div></article>
     <article><img loading="lazy" src="img/collector.jpg" width="670" height="511" alt="Garbage collection vehicle prototype, a wooden bin on a four-wheel chassis">
       <div><h3>Self-driving garbage collector</h3><p>Avoids obstacles and collects garbage along a preset route, and sends its sensor data over Wi-Fi.</p><p class="meta">First author. HT66F2390, Arduino, ESP32. TANET 2025</p></div></article>
-    <article><img loading="lazy" src="img/rescue.jpg" width="792" height="793" alt="Navigation view with the green vehicle inside an obstacle cost map">
+    <article><img loading="lazy" src="img/rescue.jpg" width="1389" height="1004" alt="Navigation 2 screen with the vehicle in green on its obstacle cost map">
       <div><h3>Accident-response vehicle</h3><p>Combines a stereo depth camera, a robotic arm, SLAM mapping and path planning to clear debris at accident sites.</p><p class="meta">First author. Jetson Orin Nano, ROS 2, ZED 2i. KCOU Urban Studies Conference 2025</p></div></article>
-    <article><img loading="lazy" src="img/plate.jpg" width="672" height="627" alt="Raspberry Pi, camera and load cell for the smart plate">
+    <article><img loading="lazy" src="img/plate.jpg" width="853" height="640" alt="Smart plate hardware with a Raspberry Pi, camera and load cell, next to the camera view recognizing a banana">
       <div><h3>Smart plate</h3><p>A camera recognizes the food and a load cell weighs it, which together give a nutrition estimate. Accuracy reached 97.5% on fruit and 96.7% on plate regions.</p><p class="meta">First author. YOLOv8, HX711, OpenCV. TANET 2025, TWELF 2026</p></div></article>
-    <article><img loading="lazy" src="img/waveform-sim.jpg" width="900" height="600" alt="Vivado simulation waveform of the FPGA convolution module">
+    <article><div class="draw top"><svg class="art" viewBox="0 0 312 234" aria-hidden="true"><rect x="18" y="54" width="16" height="16" fill="#39423f"/><rect x="37" y="54" width="16" height="16" fill="#39423f"/><rect x="56" y="54" width="16" height="16" fill="#39423f"/><rect x="75" y="54" width="16" height="16" fill="#39423f"/><rect x="94" y="54" width="16" height="16" fill="#39423f"/><rect x="113" y="54" width="16" height="16" fill="#39423f"/><rect x="132" y="54" width="16" height="16" fill="#39423f"/><rect x="18" y="73" width="16" height="16" fill="#39423f"/><rect x="37" y="73" width="16" height="16" fill="#39423f"/><rect x="56" y="73" width="16" height="16" fill="#39423f"/><rect x="75" y="73" width="16" height="16" fill="#39423f"/><rect x="94" y="73" width="16" height="16" fill="#39423f"/><rect x="113" y="73" width="16" height="16" fill="#39423f"/><rect x="132" y="73" width="16" height="16" fill="#39423f"/><rect x="18" y="92" width="16" height="16" fill="#39423f"/><rect x="37" y="92" width="16" height="16" fill="#39423f"/><rect x="56" y="92" width="16" height="16" fill="#3fa67d"/><rect x="75" y="92" width="16" height="16" fill="#3fa67d"/><rect x="94" y="92" width="16" height="16" fill="#3fa67d"/><rect x="113" y="92" width="16" height="16" fill="#3fa67d"/><rect x="132" y="92" width="16" height="16" fill="#3fa67d"/><rect x="18" y="111" width="16" height="16" fill="#3fa67d"/><rect x="37" y="111" width="16" height="16" fill="#3fa67d"/><rect x="56" y="111" width="16" height="16" fill="#3fa67d"/><rect x="75" y="111" width="16" height="16" fill="#3fa67d"/><rect x="94" y="111" width="16" height="16" fill="#3fa67d"/><rect x="113" y="111" width="16" height="16" fill="#3fa67d"/><rect x="132" y="111" width="16" height="16" fill="#3fa67d"/><rect x="18" y="130" width="16" height="16" fill="#3fa67d"/><rect x="37" y="130" width="16" height="16" fill="#3fa67d"/><rect x="56" y="130" width="16" height="16" fill="#3fa67d"/><rect x="75" y="130" width="16" height="16" fill="#3fa67d"/><rect x="94" y="130" width="16" height="16" fill="#3fa67d"/><rect x="113" y="130" width="16" height="16" fill="#39423f"/><rect x="132" y="130" width="16" height="16" fill="#39423f"/><rect x="18" y="149" width="16" height="16" fill="#39423f"/><rect x="37" y="149" width="16" height="16" fill="#39423f"/><rect x="56" y="149" width="16" height="16" fill="#39423f"/><rect x="75" y="149" width="16" height="16" fill="#39423f"/><rect x="94" y="149" width="16" height="16" fill="#39423f"/><rect x="113" y="149" width="16" height="16" fill="#39423f"/><rect x="132" y="149" width="16" height="16" fill="#39423f"/><rect x="18" y="168" width="16" height="16" fill="#39423f"/><rect x="37" y="168" width="16" height="16" fill="#39423f"/><rect x="56" y="168" width="16" height="16" fill="#39423f"/><rect x="75" y="168" width="16" height="16" fill="#39423f"/><rect x="94" y="168" width="16" height="16" fill="#39423f"/><rect x="113" y="168" width="16" height="16" fill="#39423f"/><rect x="132" y="168" width="16" height="16" fill="#39423f"/><rect x="53.5" y="89.5" width="58" height="58" fill="none" stroke="#f5b82e" stroke-width="5"/><path d="M160 118.5h22M174 109l10 9.5-10 9.5" fill="none" stroke="#fff" stroke-width="4"/><rect x="200" y="73" width="16" height="16" class="blip" style="--i:0" fill="#f5b82e"/><rect x="219" y="73" width="16" height="16" class="blip" style="--i:1" fill="#f5b82e"/><rect x="238" y="73" width="16" height="16" class="blip" style="--i:2" fill="#f5b82e"/><rect x="257" y="73" width="16" height="16" class="blip" style="--i:3" fill="#f5b82e"/><rect x="276" y="73" width="16" height="16" class="blip" style="--i:4" fill="#f5b82e"/><rect x="200" y="92" width="16" height="16" class="blip" style="--i:5" fill="#f5b82e"/><rect x="219" y="92" width="16" height="16" class="blip" style="--i:6" fill="#f5b82e"/><rect x="238" y="92" width="16" height="16" class="blip" style="--i:7" fill="#f5b82e"/><rect x="257" y="92" width="16" height="16" class="blip" style="--i:8" fill="#f5b82e"/><rect x="276" y="92" width="16" height="16" class="blip" style="--i:9" fill="#f5b82e"/><rect x="200" y="111" width="16" height="16" class="blip" style="--i:10" fill="#f5b82e"/><rect x="219" y="111" width="16" height="16" class="blip" style="--i:11" fill="#f5b82e"/><rect x="238" y="111" width="16" height="16" class="blip" style="--i:12" fill="#f5b82e"/><rect x="257" y="111" width="16" height="16" fill="#39423f"/><rect x="276" y="111" width="16" height="16" fill="#39423f"/><rect x="200" y="130" width="16" height="16" fill="#39423f"/><rect x="219" y="130" width="16" height="16" fill="#39423f"/><rect x="238" y="130" width="16" height="16" fill="#39423f"/><rect x="257" y="130" width="16" height="16" fill="#39423f"/><rect x="276" y="130" width="16" height="16" fill="#39423f"/><rect x="200" y="149" width="16" height="16" fill="#39423f"/><rect x="219" y="149" width="16" height="16" fill="#39423f"/><rect x="238" y="149" width="16" height="16" fill="#39423f"/><rect x="257" y="149" width="16" height="16" fill="#39423f"/><rect x="276" y="149" width="16" height="16" fill="#39423f"/></svg></div>
       <div><h3>FPGA convolution for dental X-rays</h3><p>A pipelined 3×3 convolution with line buffers. In simulation it outputs one pixel per clock once the pipeline is full, and the results were checked against a MATLAB reference.</p><p class="meta">First author. Verilog, Vivado, MATLAB. CERPS 2026, oral</p></div></article>
     <article class="side"><div class="draw"><svg class="art" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="#15191b" stroke-width="3"/><g transform="rotate(0 120 120) translate(120 36)"><g class="inv" style="--i:0"><path d="M-14-13v26L10 0z"/><circle cx="14" cy="0" r="4.5"/></g></g><g transform="rotate(32.7 120 120) translate(120 36)"><g class="inv" style="--i:1"><path d="M-14-13v26L10 0z"/><circle cx="14" cy="0" r="4.5"/></g></g><g transform="rotate(65.5 120 120) translate(120 36)"><g class="inv" style="--i:2"><path d="M-14-13v26L10 0z"/><circle cx="14" cy="0" r="4.5"/></g></g><g transform="rotate(98.2 120 120) translate(120 36)"><g class="inv" style="--i:3"><path d="M-14-13v26L10 0z"/><circle cx="14" cy="0" r="4.5"/></g></g><g transform="rotate(130.9 120 120) translate(120 36)"><g class="inv" style="--i:4"><path d="M-14-13v26L10 0z"/><circle cx="14" cy="0" r="4.5"/></g></g><g transform="rotate(163.6 120 120) translate(120 36)"><g class="inv" style="--i:5"><path d="M-14-13v26L10 0z"/><circle cx="14" cy="0" r="4.5"/></g></g><g transform="rotate(196.4 120 120) translate(120 36)"><g class="inv" style="--i:6"><path d="M-14-13v26L10 0z"/><circle cx="14" cy="0" r="4.5"/></g></g><g transform="rotate(229.1 120 120) translate(120 36)"><g class="inv" style="--i:7"><path d="M-14-13v26L10 0z"/><circle cx="14" cy="0" r="4.5"/></g></g><g transform="rotate(261.8 120 120) translate(120 36)"><g class="inv" style="--i:8"><path d="M-14-13v26L10 0z"/><circle cx="14" cy="0" r="4.5"/></g></g><g transform="rotate(294.5 120 120) translate(120 36)"><g class="inv" style="--i:9"><path d="M-14-13v26L10 0z"/><circle cx="14" cy="0" r="4.5"/></g></g><g transform="rotate(327.3 120 120) translate(120 36)"><g class="inv" style="--i:10"><path d="M-14-13v26L10 0z"/><circle cx="14" cy="0" r="4.5"/></g></g></svg></div>
       <div><h3>CMOS cell layout, 0.18 µm</h3><p>Laid out eight circuits in Cadence Virtuoso, including an 11-stage ring oscillator. All passed Calibre DRC and LVS. In HSPICE simulation the oscillator's timing interval grew 19% from 0 to 100 °C.</p><p class="meta">Introduction to VLSI Design, NKUST. 2023</p></div></article>
@@ -264,6 +274,6 @@
   <p class="links"><a href="https://www.linkedin.com/in/er-xuan-jian-236951301">LinkedIn</a><a href="https://github.com/seanchen181-ux">GitHub</a><a href="https://orcid.org/0009-0002-1767-1348">ORCID</a></p>
   <p class="pun">Why a cat? In Mandarin, 簡爾玄 sounds exactly like 剪耳玄: “clipped ear, black.” The chip has a clipped corner too.</p>
 </div></footer>
-<script src="site.js?v=4"></script>
+<script src="site.js?v=5"></script>
 </body>
 </html>

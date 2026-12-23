@@ -60,4 +60,18 @@ for i, (w, k) in enumerate(((150, 0), (110, 0), (136, 1), (92, 0), (124, 2))):
           f'<rect x="212" y="{y-6}" width="{w}" height="12" fill="none" stroke="#b3261e" stroke-width="3" stroke-dasharray="7 5"/>' if k == 1 else
           f'<path d="M212 {y}h{w}" stroke="#b3261e" stroke-width="9"/>')
 save("reading", s, "0 0 370 132")
+# Streaming 3x3 convolution: two buffered rows, the window, and the pixels already out
+s = ""
+for r in range(7):
+    for c in range(7):
+        k = r * 7 + c; held = 2 * 7 + 2 <= k <= 4 * 7 + 4
+        s += f'<rect x="{18+c*19}" y="{54+r*19}" width="16" height="16" fill="{"#3fa67d" if held else "#39423f"}"/>'
+s += '<rect x="53.5" y="89.5" width="58" height="58" fill="none" stroke="#f5b82e" stroke-width="5"/>'
+s += '<path d="M160 118.500h22M174 109l10 9.500-10 9.500" fill="none" stroke="#fff" stroke-width="4"/>'.replace("500", "5")
+for r in range(5):
+    for c in range(5):
+        k = r * 5 + c
+        s += f'<rect x="{200+c*19}" y="{73+r*19}" width="16" height="16" ' + (f'class="blip" style="--i:{k}" fill="#f5b82e"/>' if k <= 12 else 'fill="#39423f"/>')
+save("conv", s, "0 0 312 234")
+
 print(sorted(p.name for p in P.iterdir()))

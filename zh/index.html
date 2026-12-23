@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../style.css?v=4">
+<link rel="stylesheet" href="../style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
@@ -113,17 +113,27 @@
   </article>
 
   <article id="lowlight" class="card dark">
-    <div class="cmp" style="--p:50%">
-      <img loading="lazy" src="../img/light-b.jpg" width="1132" height="750" alt="玩具城堡的低光照片經擴散模型修復後，乾淨明亮">
-      <img loading="lazy" class="over" src="../img/light-a.jpg" width="1132" height="750" alt="同一張照片由輕量模型處理，仍有雜訊與偏黃">
-      <span>輕量模型</span><span>擴散模型修復後</span>
-      <input type="range" min="0" max="100" value="50" aria-label="拖動比較兩種結果">
+    <div class="picks">
+      <div><p class="yes">系統判斷：值得修復</p>
+        <div class="cmp" style="--p:50%">
+          <img loading="lazy" src="../img/room-diffusion.jpg" width="600" height="400" alt="會議室，擴散模型修復後">
+          <img loading="lazy" class="over" src="../img/room-light.jpg" width="600" height="400" alt="同一張照片，輕量模型的結果">
+          <span>輕量模型</span><span>擴散模型</span>
+          <input type="range" min="0" max="100" value="50" aria-label="拖動比較系統選去修復的照片">
+        </div></div>
+      <div><p>系統判斷：差別不大，跳過</p>
+        <div class="cmp" style="--p:50%">
+          <img loading="lazy" src="../img/aircon-diffusion.jpg" width="600" height="400" alt="冷氣室外機，擴散模型修復後">
+          <img loading="lazy" class="over" src="../img/aircon-light.jpg" width="600" height="400" alt="同一張照片，輕量模型的結果">
+          <span>輕量模型</span><span>擴散模型</span>
+          <input type="range" min="0" max="100" value="50" aria-label="拖動比較系統跳過的照片">
+        </div></div>
     </div>
     <div class="txt">
       <h3>低光影像修復：<span>把算力花在值得的照片上</span></h3>
-      <p>擴散模型修復效果好，但每張都跑太慢。系統先用輕量模型處理全部照片，再預測哪些照片值得多跑一次擴散模型。</p>
+      <p>擴散模型修復效果好，但每張都跑太慢。系統先用輕量模型處理全部照片，再預測哪些照片值得交給現成的擴散模型（GSAD）多修一次。</p>
       <ul class="facts"><li><b>3.0 ms</b>判斷一張照片，<span>修復一次則要 651&nbsp;ms</span></li><li><b>83% 與 80%</b>兩組實拍資料中，用 25% 預算取得的理想效益</li></ul>
-      <p class="meta">第一作者暨通訊作者．<span>IEEE ICCE 2027 已錄取</span></p>
+      <p class="meta">第一作者暨通訊作者．測試照片取自 LOL-v2．<span>IEEE ICCE 2027 已錄取</span></p>
     </div>
   </article>
 
@@ -135,11 +145,11 @@
       <p class="meta">第三作者．ROS 2、PX4、SLAM．<span>IEEE ICCE 2027 已錄取</span></p>
       <p><a class="btn" href="https://seanchen181-ux.github.io/trustnav/assets/hybridswarm-demo.mp4">看模擬影片</a></p>
     </div>
-    <div class="shot"><img loading="lazy" src="../img/hybridswarm.jpg" width="592" height="539" alt="四架無人機共同建立的室內地圖，彩色線條為各機的探索路徑"></div>
+    <div class="shot fit"><img loading="lazy" src="../img/hybridswarm.jpg" width="592" height="539" alt="四架無人機共用的室內地圖，彩色線條為各機的規劃路徑"></div>
   </article>
 
   <article id="trustnav" class="card mint wide top-shot">
-    <div class="shot"><img loading="lazy" src="../img/trustnav-map.jpg" width="971" height="639" alt="TrustNav 的果園點雲地圖，顯示機器人位置與行駛路徑"></div>
+    <div class="shot sky"><img loading="lazy" src="../img/trustnav-map.jpg" width="971" height="639" alt="TrustNav 的果園點雲地圖，顯示機器人位置與行駛路徑"></div>
     <div class="txt">
       <h3>TrustNav：<span>果園機器人的定位</span><span>可不可信</span></h3>
       <p>樹冠下的 GPS 會飄移，導航軟體卻常顯示一切正常。TrustNav 交叉比對各個定位來源，不可信時建議減速或停車，交給操作員決定。</p>
@@ -154,15 +164,15 @@
 <section id="hardware" class="mintbg"><div class="wrap">
   <h2>硬體與系統實作</h2>
   <div class="parts">
-    <article class="tall"><img loading="lazy" src="../img/converter.jpg" width="1108" height="1358" alt="氫能燃料電池充電系統的轉換器實作電路，切割墊上有兩顆環形電感、散熱片與控制板">
+    <article class="tall"><div class="pair"><img loading="lazy" src="../img/forward.jpg" width="655" height="616" alt="我製作的順向式轉換器，銅板上裝有散熱片"><img loading="lazy" src="../img/halfbridge.jpg" width="628" height="726" alt="半橋轉換器電路俯視圖"></div>
       <div><h3>氫能燃料電池轉換器</h3><p>三級轉換器，把模擬燃料電池的電壓升到 400 V，再降到 48 V 和 12 V。我製作順向式轉換器，並設計半橋轉換器，實測最高效率分別為 90.21% 和 93.18%。</p><p class="meta">高科大畢業專題，三人團隊．2025</p></div></article>
     <article><img loading="lazy" src="../img/collector.jpg" width="670" height="511" alt="自走垃圾收集車原型，木製垃圾桶裝在四輪底盤上">
       <div><h3>自走垃圾收集車</h3><p>沿著預設路線自動避障並收集垃圾，感測資料經 Wi-Fi 回傳。</p><p class="meta">第一作者．HT66F2390、Arduino、ESP32．TANET 2025</p></div></article>
-    <article><img loading="lazy" src="../img/rescue.jpg" width="792" height="793" alt="自走車導航畫面，綠色車體位於障礙物成本地圖中">
+    <article><img loading="lazy" src="../img/rescue.jpg" width="1389" height="1004" alt="Navigation 2 導航畫面，綠色為車體，周圍是障礙物成本地圖">
       <div><h3>事故現場清運車</h3><p>結合立體深度相機、機械手臂、SLAM 建圖和路徑規劃，用來清理事故現場的殘骸。</p><p class="meta">第一作者．Jetson Orin Nano、ROS 2、ZED 2i．城市學研討會 2025</p></div></article>
-    <article><img loading="lazy" src="../img/plate.jpg" width="672" height="627" alt="智慧餐盤的樹莓派、相機與重量感測器">
+    <article><img loading="lazy" src="../img/plate.jpg" width="853" height="640" alt="智慧餐盤的樹莓派、相機與重量感測器，旁邊是辨識出香蕉的相機畫面">
       <div><h3>智慧餐盤</h3><p>相機辨識食物，磅秤量重量，兩者合併估算營養。水果辨識準確率 97.5%，餐盤區域 96.7%。</p><p class="meta">第一作者．YOLOv8、HX711、OpenCV．TANET 2025、TWELF 2026</p></div></article>
-    <article><img loading="lazy" src="../img/waveform-sim.jpg" width="900" height="600" alt="FPGA 卷積模組的 Vivado 模擬波形">
+    <article><div class="draw top"><svg class="art" viewBox="0 0 312 234" aria-hidden="true"><rect x="18" y="54" width="16" height="16" fill="#39423f"/><rect x="37" y="54" width="16" height="16" fill="#39423f"/><rect x="56" y="54" width="16" height="16" fill="#39423f"/><rect x="75" y="54" width="16" height="16" fill="#39423f"/><rect x="94" y="54" width="16" height="16" fill="#39423f"/><rect x="113" y="54" width="16" height="16" fill="#39423f"/><rect x="132" y="54" width="16" height="16" fill="#39423f"/><rect x="18" y="73" width="16" height="16" fill="#39423f"/><rect x="37" y="73" width="16" height="16" fill="#39423f"/><rect x="56" y="73" width="16" height="16" fill="#39423f"/><rect x="75" y="73" width="16" height="16" fill="#39423f"/><rect x="94" y="73" width="16" height="16" fill="#39423f"/><rect x="113" y="73" width="16" height="16" fill="#39423f"/><rect x="132" y="73" width="16" height="16" fill="#39423f"/><rect x="18" y="92" width="16" height="16" fill="#39423f"/><rect x="37" y="92" width="16" height="16" fill="#39423f"/><rect x="56" y="92" width="16" height="16" fill="#3fa67d"/><rect x="75" y="92" width="16" height="16" fill="#3fa67d"/><rect x="94" y="92" width="16" height="16" fill="#3fa67d"/><rect x="113" y="92" width="16" height="16" fill="#3fa67d"/><rect x="132" y="92" width="16" height="16" fill="#3fa67d"/><rect x="18" y="111" width="16" height="16" fill="#3fa67d"/><rect x="37" y="111" width="16" height="16" fill="#3fa67d"/><rect x="56" y="111" width="16" height="16" fill="#3fa67d"/><rect x="75" y="111" width="16" height="16" fill="#3fa67d"/><rect x="94" y="111" width="16" height="16" fill="#3fa67d"/><rect x="113" y="111" width="16" height="16" fill="#3fa67d"/><rect x="132" y="111" width="16" height="16" fill="#3fa67d"/><rect x="18" y="130" width="16" height="16" fill="#3fa67d"/><rect x="37" y="130" width="16" height="16" fill="#3fa67d"/><rect x="56" y="130" width="16" height="16" fill="#3fa67d"/><rect x="75" y="130" width="16" height="16" fill="#3fa67d"/><rect x="94" y="130" width="16" height="16" fill="#3fa67d"/><rect x="113" y="130" width="16" height="16" fill="#39423f"/><rect x="132" y="130" width="16" height="16" fill="#39423f"/><rect x="18" y="149" width="16" height="16" fill="#39423f"/><rect x="37" y="149" width="16" height="16" fill="#39423f"/><rect x="56" y="149" width="16" height="16" fill="#39423f"/><rect x="75" y="149" width="16" height="16" fill="#39423f"/><rect x="94" y="149" width="16" height="16" fill="#39423f"/><rect x="113" y="149" width="16" height="16" fill="#39423f"/><rect x="132" y="149" width="16" height="16" fill="#39423f"/><rect x="18" y="168" width="16" height="16" fill="#39423f"/><rect x="37" y="168" width="16" height="16" fill="#39423f"/><rect x="56" y="168" width="16" height="16" fill="#39423f"/><rect x="75" y="168" width="16" height="16" fill="#39423f"/><rect x="94" y="168" width="16" height="16" fill="#39423f"/><rect x="113" y="168" width="16" height="16" fill="#39423f"/><rect x="132" y="168" width="16" height="16" fill="#39423f"/><rect x="53.5" y="89.5" width="58" height="58" fill="none" stroke="#f5b82e" stroke-width="5"/><path d="M160 118.5h22M174 109l10 9.5-10 9.5" fill="none" stroke="#fff" stroke-width="4"/><rect x="200" y="73" width="16" height="16" class="blip" style="--i:0" fill="#f5b82e"/><rect x="219" y="73" width="16" height="16" class="blip" style="--i:1" fill="#f5b82e"/><rect x="238" y="73" width="16" height="16" class="blip" style="--i:2" fill="#f5b82e"/><rect x="257" y="73" width="16" height="16" class="blip" style="--i:3" fill="#f5b82e"/><rect x="276" y="73" width="16" height="16" class="blip" style="--i:4" fill="#f5b82e"/><rect x="200" y="92" width="16" height="16" class="blip" style="--i:5" fill="#f5b82e"/><rect x="219" y="92" width="16" height="16" class="blip" style="--i:6" fill="#f5b82e"/><rect x="238" y="92" width="16" height="16" class="blip" style="--i:7" fill="#f5b82e"/><rect x="257" y="92" width="16" height="16" class="blip" style="--i:8" fill="#f5b82e"/><rect x="276" y="92" width="16" height="16" class="blip" style="--i:9" fill="#f5b82e"/><rect x="200" y="111" width="16" height="16" class="blip" style="--i:10" fill="#f5b82e"/><rect x="219" y="111" width="16" height="16" class="blip" style="--i:11" fill="#f5b82e"/><rect x="238" y="111" width="16" height="16" class="blip" style="--i:12" fill="#f5b82e"/><rect x="257" y="111" width="16" height="16" fill="#39423f"/><rect x="276" y="111" width="16" height="16" fill="#39423f"/><rect x="200" y="130" width="16" height="16" fill="#39423f"/><rect x="219" y="130" width="16" height="16" fill="#39423f"/><rect x="238" y="130" width="16" height="16" fill="#39423f"/><rect x="257" y="130" width="16" height="16" fill="#39423f"/><rect x="276" y="130" width="16" height="16" fill="#39423f"/><rect x="200" y="149" width="16" height="16" fill="#39423f"/><rect x="219" y="149" width="16" height="16" fill="#39423f"/><rect x="238" y="149" width="16" height="16" fill="#39423f"/><rect x="257" y="149" width="16" height="16" fill="#39423f"/><rect x="276" y="149" width="16" height="16" fill="#39423f"/></svg></div>
       <div><h3>牙科 X 光影像的 FPGA 卷積</h3><p>用 line buffer 做管線化的 3×3 卷積。模擬中，管線填滿後每個時脈輸出一個像素，結果和 MATLAB 參考模型比對。</p><p class="meta">第一作者．Verilog、Vivado、MATLAB．CERPS 2026 口頭發表</p></div></article>
     <article class="side"><div class="draw"><svg class="art" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="#15191b" stroke-width="3"/><g transform="rotate(0 120 120) translate(120 36)"><g class="inv" style="--i:0"><path d="M-14-13v26L10 0z"/><circle cx="14" cy="0" r="4.5"/></g></g><g transform="rotate(32.7 120 120) translate(120 36)"><g class="inv" style="--i:1"><path d="M-14-13v26L10 0z"/><circle cx="14" cy="0" r="4.5"/></g></g><g transform="rotate(65.5 120 120) translate(120 36)"><g class="inv" style="--i:2"><path d="M-14-13v26L10 0z"/><circle cx="14" cy="0" r="4.5"/></g></g><g transform="rotate(98.2 120 120) translate(120 36)"><g class="inv" style="--i:3"><path d="M-14-13v26L10 0z"/><circle cx="14" cy="0" r="4.5"/></g></g><g transform="rotate(130.9 120 120) translate(120 36)"><g class="inv" style="--i:4"><path d="M-14-13v26L10 0z"/><circle cx="14" cy="0" r="4.5"/></g></g><g transform="rotate(163.6 120 120) translate(120 36)"><g class="inv" style="--i:5"><path d="M-14-13v26L10 0z"/><circle cx="14" cy="0" r="4.5"/></g></g><g transform="rotate(196.4 120 120) translate(120 36)"><g class="inv" style="--i:6"><path d="M-14-13v26L10 0z"/><circle cx="14" cy="0" r="4.5"/></g></g><g transform="rotate(229.1 120 120) translate(120 36)"><g class="inv" style="--i:7"><path d="M-14-13v26L10 0z"/><circle cx="14" cy="0" r="4.5"/></g></g><g transform="rotate(261.8 120 120) translate(120 36)"><g class="inv" style="--i:8"><path d="M-14-13v26L10 0z"/><circle cx="14" cy="0" r="4.5"/></g></g><g transform="rotate(294.5 120 120) translate(120 36)"><g class="inv" style="--i:9"><path d="M-14-13v26L10 0z"/><circle cx="14" cy="0" r="4.5"/></g></g><g transform="rotate(327.3 120 120) translate(120 36)"><g class="inv" style="--i:10"><path d="M-14-13v26L10 0z"/><circle cx="14" cy="0" r="4.5"/></g></g></svg></div>
       <div><h3>0.18 µm CMOS 電路佈局</h3><p>用 Cadence Virtuoso 完成 8 個電路佈局，包含 11 級環形振盪器，全部通過 Calibre DRC 與 LVS。HSPICE 模擬中，溫度從 0 升到 100 °C 時，振盪器的時間間隔增加 19%。</p><p class="meta">高科大 VLSI 電路設計概論．2023</p></div></article>
@@ -264,6 +274,6 @@
   <p class="links"><a href="https://www.linkedin.com/in/er-xuan-jian-236951301">LinkedIn</a><a href="https://github.com/seanchen181-ux">GitHub</a><a href="https://orcid.org/0009-0002-1767-1348">ORCID</a></p>
   <p class="pun">為什麼是貓？「簡爾玄」念起來就是「剪耳玄」，一隻剪了耳朵的黑貓。晶片也有一個剪掉的角。</p>
 </div></footer>
-<script src="../site.js?v=4"></script>
+<script src="../site.js?v=5"></script>
 </body>
 </html>

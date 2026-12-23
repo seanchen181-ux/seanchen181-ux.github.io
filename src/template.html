@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="{{||../}}style.css?v=4">
+<link rel="stylesheet" href="{{||../}}style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">{{Skip to content||跳到主要內容}}</a>
@@ -105,17 +105,27 @@
   </article>
 
   <article id="lowlight" class="card dark">
-    <div class="cmp" style="--p:50%">
-      <img loading="lazy" src="{{||../}}img/light-b.jpg" width="1132" height="750" alt="{{A dark photo of a toy castle after diffusion refinement, clean and bright||玩具城堡的低光照片經擴散模型修復後，乾淨明亮}}">
-      <img loading="lazy" class="over" src="{{||../}}img/light-a.jpg" width="1132" height="750" alt="{{The same photo from the lightweight model, still noisy with a yellow cast||同一張照片由輕量模型處理，仍有雜訊與偏黃}}">
-      <span>{{Lightweight||輕量模型}}</span><span>{{After diffusion||擴散模型修復後}}</span>
-      <input type="range" min="0" max="100" value="50" aria-label="{{Compare the two results||拖動比較兩種結果}}">
+    <div class="picks">
+      <div><p class="yes">{{Router: refine it||系統判斷：值得修復}}</p>
+        <div class="cmp" style="--p:50%">
+          <img loading="lazy" src="{{||../}}img/room-diffusion.jpg" width="600" height="400" alt="{{A meeting room after a diffusion pass||會議室，擴散模型修復後}}">
+          <img loading="lazy" class="over" src="{{||../}}img/room-light.jpg" width="600" height="400" alt="{{The same photo from the lightweight model||同一張照片，輕量模型的結果}}">
+          <span>{{Lightweight||輕量模型}}</span><span>{{Diffusion||擴散模型}}</span>
+          <input type="range" min="0" max="100" value="50" aria-label="{{Compare the photo the router refined||拖動比較系統選去修復的照片}}">
+        </div></div>
+      <div><p>{{Router: skip it, little to gain||系統判斷：差別不大，跳過}}</p>
+        <div class="cmp" style="--p:50%">
+          <img loading="lazy" src="{{||../}}img/aircon-diffusion.jpg" width="600" height="400" alt="{{An air conditioner after a diffusion pass||冷氣室外機，擴散模型修復後}}">
+          <img loading="lazy" class="over" src="{{||../}}img/aircon-light.jpg" width="600" height="400" alt="{{The same photo from the lightweight model||同一張照片，輕量模型的結果}}">
+          <span>{{Lightweight||輕量模型}}</span><span>{{Diffusion||擴散模型}}</span>
+          <input type="range" min="0" max="100" value="50" aria-label="{{Compare the photo the router skipped||拖動比較系統跳過的照片}}">
+        </div></div>
     </div>
     <div class="txt">
       <h3>{{Low-light imaging: spend compute where it helps||低光影像修復：<span>把算力花在值得的照片上</span>}}</h3>
-      <p>{{Diffusion models restore dark photos well, but running one on every photo is slow. A lightweight model handles all of them, then a small router predicts which ones gain most from a diffusion pass.||擴散模型修復效果好，但每張都跑太慢。系統先用輕量模型處理全部照片，再預測哪些照片值得多跑一次擴散模型。}}</p>
+      <p>{{Diffusion models restore dark photos well, but running one on every photo is slow. A lightweight model handles all of them, then a small router predicts which ones gain most from a pass through an existing diffusion model (GSAD).||擴散模型修復效果好，但每張都跑太慢。系統先用輕量模型處理全部照片，再預測哪些照片值得交給現成的擴散模型（GSAD）多修一次。}}</p>
       <ul class="facts"><li><b>3.0 ms</b>{{to decide, against 651 ms for one diffusion call||判斷一張照片，<span>修復一次則要 651&nbsp;ms</span>}}</li><li><b>{{83% and 80%||83% 與 80%}}</b>{{of the best possible gain, on two real-photo datasets at a 25% budget||兩組實拍資料中，用 25% 預算取得的理想效益}}</li></ul>
-      <p class="meta">{{First and corresponding author. <span>Accepted, IEEE ICCE 2027</span>||第一作者暨通訊作者．<span>IEEE ICCE 2027 已錄取</span>}}</p>
+      <p class="meta">{{First and corresponding author. Test photos from LOL-v2. <span>Accepted, IEEE ICCE 2027</span>||第一作者暨通訊作者．測試照片取自 LOL-v2．<span>IEEE ICCE 2027 已錄取</span>}}</p>
     </div>
   </article>
 
@@ -127,11 +137,11 @@
       <p class="meta">{{Third author. ROS 2, PX4, SLAM. <span>Accepted, IEEE ICCE 2027</span>||第三作者．ROS 2、PX4、SLAM．<span>IEEE ICCE 2027 已錄取</span>}}</p>
       <p><a class="btn" href="https://seanchen181-ux.github.io/trustnav/assets/hybridswarm-demo.mp4">{{Watch the simulation||看模擬影片}}</a></p>
     </div>
-    <div class="shot"><img loading="lazy" src="{{||../}}img/hybridswarm.jpg" width="592" height="539" alt="{{Indoor map built jointly by four drones, with colored lines for each flight path||四架無人機共同建立的室內地圖，彩色線條為各機的探索路徑}}"></div>
+    <div class="shot fit"><img loading="lazy" src="{{||../}}img/hybridswarm.jpg" width="592" height="539" alt="{{Shared indoor map with the planned path of each of the four drones in its own color||四架無人機共用的室內地圖，彩色線條為各機的規劃路徑}}"></div>
   </article>
 
   <article id="trustnav" class="card mint wide top-shot">
-    <div class="shot"><img loading="lazy" src="{{||../}}img/trustnav-map.jpg" width="971" height="639" alt="{{TrustNav view of an orchard point cloud with the robot and the path it has driven||TrustNav 的果園點雲地圖，顯示機器人位置與行駛路徑}}"></div>
+    <div class="shot sky"><img loading="lazy" src="{{||../}}img/trustnav-map.jpg" width="971" height="639" alt="{{TrustNav view of an orchard point cloud with the robot and the path it has driven||TrustNav 的果園點雲地圖，顯示機器人位置與行駛路徑}}"></div>
     <div class="txt">
       <h3>{{TrustNav: can the robot trust its position?||TrustNav：<span>果園機器人的定位</span><span>可不可信</span>}}</h3>
       <p>{{Under tree cover GPS drifts, while navigation software still reports that all is well. TrustNav compares the position sources and advises the operator to slow down or stop when they disagree.||樹冠下的 GPS 會飄移，導航軟體卻常顯示一切正常。TrustNav 交叉比對各個定位來源，不可信時建議減速或停車，交給操作員決定。}}</p>
@@ -146,15 +156,15 @@
 <section id="hardware" class="mintbg"><div class="wrap">
   <h2>{{Hardware and systems||硬體與系統實作}}</h2>
   <div class="parts">
-    <article class="tall"><img loading="lazy" src="{{||../}}img/converter.jpg" width="1108" height="1358" alt="{{Hand-built power converter for a hydrogen fuel cell charging system, with two toroidal inductors, heat sinks and a control board on a cutting mat||氫能燃料電池充電系統的轉換器實作電路，切割墊上有兩顆環形電感、散熱片與控制板}}">
+    <article class="tall"><div class="pair"><img loading="lazy" src="{{||../}}img/forward.jpg" width="655" height="616" alt="{{The forward converter I built, on a copper board with heat sinks||我製作的順向式轉換器，銅板上裝有散熱片}}"><img loading="lazy" src="{{||../}}img/halfbridge.jpg" width="628" height="726" alt="{{The half-bridge converter, seen from above||半橋轉換器電路俯視圖}}"></div>
       <div><h3>{{Hydrogen fuel cell power converters||氫能燃料電池轉換器}}</h3><p>{{A three-stage chain that raises a simulated fuel cell to 400 V, then steps down to 48 V and 12 V. I built the forward converter and designed the half-bridge converter. Peak measured efficiency was 90.21% and 93.18%.||三級轉換器，把模擬燃料電池的電壓升到 400 V，再降到 48 V 和 12 V。我製作順向式轉換器，並設計半橋轉換器，實測最高效率分別為 90.21% 和 93.18%。}}</p><p class="meta">{{NKUST capstone, team of three. 2025||高科大畢業專題，三人團隊．2025}}</p></div></article>
     <article><img loading="lazy" src="{{||../}}img/collector.jpg" width="670" height="511" alt="{{Garbage collection vehicle prototype, a wooden bin on a four-wheel chassis||自走垃圾收集車原型，木製垃圾桶裝在四輪底盤上}}">
       <div><h3>{{Self-driving garbage collector||自走垃圾收集車}}</h3><p>{{Avoids obstacles and collects garbage along a preset route, and sends its sensor data over Wi-Fi.||沿著預設路線自動避障並收集垃圾，感測資料經 Wi-Fi 回傳。}}</p><p class="meta">{{First author. HT66F2390, Arduino, ESP32. TANET 2025||第一作者．HT66F2390、Arduino、ESP32．TANET 2025}}</p></div></article>
-    <article><img loading="lazy" src="{{||../}}img/rescue.jpg" width="792" height="793" alt="{{Navigation view with the green vehicle inside an obstacle cost map||自走車導航畫面，綠色車體位於障礙物成本地圖中}}">
+    <article><img loading="lazy" src="{{||../}}img/rescue.jpg" width="1389" height="1004" alt="{{Navigation 2 screen with the vehicle in green on its obstacle cost map||Navigation 2 導航畫面，綠色為車體，周圍是障礙物成本地圖}}">
       <div><h3>{{Accident-response vehicle||事故現場清運車}}</h3><p>{{Combines a stereo depth camera, a robotic arm, SLAM mapping and path planning to clear debris at accident sites.||結合立體深度相機、機械手臂、SLAM 建圖和路徑規劃，用來清理事故現場的殘骸。}}</p><p class="meta">{{First author. Jetson Orin Nano, ROS 2, ZED 2i. KCOU Urban Studies Conference 2025||第一作者．Jetson Orin Nano、ROS 2、ZED 2i．城市學研討會 2025}}</p></div></article>
-    <article><img loading="lazy" src="{{||../}}img/plate.jpg" width="672" height="627" alt="{{Raspberry Pi, camera and load cell for the smart plate||智慧餐盤的樹莓派、相機與重量感測器}}">
+    <article><img loading="lazy" src="{{||../}}img/plate.jpg" width="853" height="640" alt="{{Smart plate hardware with a Raspberry Pi, camera and load cell, next to the camera view recognizing a banana||智慧餐盤的樹莓派、相機與重量感測器，旁邊是辨識出香蕉的相機畫面}}">
       <div><h3>{{Smart plate||智慧餐盤}}</h3><p>{{A camera recognizes the food and a load cell weighs it, which together give a nutrition estimate. Accuracy reached 97.5% on fruit and 96.7% on plate regions.||相機辨識食物，磅秤量重量，兩者合併估算營養。水果辨識準確率 97.5%，餐盤區域 96.7%。}}</p><p class="meta">{{First author. YOLOv8, HX711, OpenCV. TANET 2025, TWELF 2026||第一作者．YOLOv8、HX711、OpenCV．TANET 2025、TWELF 2026}}</p></div></article>
-    <article><img loading="lazy" src="{{||../}}img/waveform-sim.jpg" width="900" height="600" alt="{{Vivado simulation waveform of the FPGA convolution module||FPGA 卷積模組的 Vivado 模擬波形}}">
+    <article><div class="draw top">[[conv]]</div>
       <div><h3>{{FPGA convolution for dental X-rays||牙科 X 光影像的 FPGA 卷積}}</h3><p>{{A pipelined 3×3 convolution with line buffers. In simulation it outputs one pixel per clock once the pipeline is full, and the results were checked against a MATLAB reference.||用 line buffer 做管線化的 3×3 卷積。模擬中，管線填滿後每個時脈輸出一個像素，結果和 MATLAB 參考模型比對。}}</p><p class="meta">{{First author. Verilog, Vivado, MATLAB. CERPS 2026, oral||第一作者．Verilog、Vivado、MATLAB．CERPS 2026 口頭發表}}</p></div></article>
     <article class="side"><div class="draw">[[ring]]</div>
       <div><h3>{{CMOS cell layout, 0.18 µm||0.18 µm CMOS 電路佈局}}</h3><p>{{Laid out eight circuits in Cadence Virtuoso, including an 11-stage ring oscillator. All passed Calibre DRC and LVS. In HSPICE simulation the oscillator's timing interval grew 19% from 0 to 100 °C.||用 Cadence Virtuoso 完成 8 個電路佈局，包含 11 級環形振盪器，全部通過 Calibre DRC 與 LVS。HSPICE 模擬中，溫度從 0 升到 100 °C 時，振盪器的時間間隔增加 19%。}}</p><p class="meta">{{Introduction to VLSI Design, NKUST. 2023||高科大 VLSI 電路設計概論．2023}}</p></div></article>
@@ -252,6 +262,6 @@
   <p class="links"><a href="https://www.linkedin.com/in/er-xuan-jian-236951301">LinkedIn</a><a href="https://github.com/seanchen181-ux">GitHub</a><a href="https://orcid.org/0009-0002-1767-1348">ORCID</a></p>
   <p class="pun">{{Why a cat? In Mandarin, 簡爾玄 sounds exactly like 剪耳玄: “clipped ear, black.” The chip has a clipped corner too.||為什麼是貓？「簡爾玄」念起來就是「剪耳玄」，一隻剪了耳朵的黑貓。晶片也有一個剪掉的角。}}</p>
 </div></footer>
-<script src="{{||../}}site.js?v=4"></script>
+<script src="{{||../}}site.js?v=5"></script>
 </body>
 </html>
